@@ -1,0 +1,151 @@
+
+
+ÉTAPE 1 — Brancher le câble correctement
+
+Sur ton MikroTik hAP ac², tu as plusieurs ports :
+
+```
+ether1 → WAN (Internet)
+ether2,3,4,5 → LAN (pour PC)
+```
+
+Branche le câble :
+
+* **PC ↔ ether2 (ou ether3/4/5)**
+
+⚠️ PAS ether1 pour la configuration (sauf si tu sais ce que tu fais).
+
+---
+
+# 🧩 ÉTAPE 2 — Mettre le PC en IP automatique
+
+Sur Linux / Windows :
+
+### Windows
+
+Panneau de config → Carte réseau → IPv4 →
+👉 Cocher :
+
+* Obtenir une adresse IP automatiquement
+* Obtenir DNS automatiquement
+
+### Linux
+
+Normalement automatique, sinon :
+
+```
+sudo dhclient eth0
+```
+
+---
+
+# 🧩 ÉTAPE 3 — Trouver MikroTik avec Winbox
+
+## 🔥 Méthode PRO (sans IP)
+
+1. Ouvre **Winbox**
+2. Clique sur **Neighbors**
+3. Tu verras MikroTik avec :
+
+   * MAC Address
+   * Identity : MikroTik
+4. Clique dessus → Connect
+
+👉 Login :
+
+```
+admin
+```
+
+👉 Password : (vide)
+
+---
+
+# 🧩 ÉTAPE 4 — Si Winbox ne trouve rien
+
+Dans ton PC :
+
+```
+ping 192.168.88.1
+```
+
+Si OK → ouvre navigateur :
+
+```
+http://192.168.88.1
+```
+
+---
+
+# 🧨 ÉTAPE 5 — Activer le Wi-Fi (très important)
+
+Dans MikroTik Terminal :
+
+## RouterOS 7 :
+
+```
+/interface wifi print
+```
+
+Si tu vois wifi1, wifi2 :
+
+```
+/interface wifi set [find] disabled=no
+```
+
+---
+
+## RouterOS 6 :
+
+```
+/interface wireless print
+/interface wireless enable wlan1
+/interface wireless enable wlan2
+```
+
+---
+
+# 🧩 ÉTAPE 6 — Créer un Wi-Fi simple
+
+RouterOS 7 :
+
+```
+/interface wifi set wifi1 ssid=DiegoWiFi mode=ap
+/interface wifi set wifi2 ssid=DiegoWiFi5G mode=ap
+```
+
+RouterOS 6 :
+
+```
+/interface wireless set wlan1 ssid=DiegoWiFi mode=ap-bridge
+```
+
+---
+
+# 🧠 IMPORTANT (SECRET DE TECHNICIEN)
+
+Après reset, MikroTik peut être en :
+
+### ❌ Mode CAPsMAN (pas de Wi-Fi)
+
+### ❌ Mode Bridge vide
+
+### ❌ Sans package Wi-Fi (RouterOS 7)
+
+👉 Le câble est la seule arme pour le sauver.
+
+---
+
+# 💀 SI TU N’AS PAS DE CÂBLE
+
+Il existe un **mode bouton reset Wi-Fi rescue**, mais c’est compliqué et dangereux.
+👉 Je te le montrerai seulement si tu veux (mode hacker réseau).
+
+---
+
+# ❓ DIS-MOI
+
+👉 Tu penses pouvoir trouver un câble LAN aujourd’hui ?
+👉 Tu es sur PC Linux ou Windows ?
+
+Quand tu auras branché, je te donne **les commandes exactes pour faire revenir ton Wi-Fi en 2 minutes** 😎
